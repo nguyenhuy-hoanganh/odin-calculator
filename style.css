@@ -93,12 +93,13 @@ main {
 .buttons {
     display: flex;
     justify-content: space-between;
+    gap: 20px;
 }
 
 .normal-buttons {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 20px;
 }
 
 .button-row {
@@ -113,9 +114,10 @@ main {
 }
 
 .buttons button {
-    box-shadow: 5px 5px;
+    box-shadow: 5px 5px black;
     border-radius: 12px;
     background-color: white;
+    color: black;
     font-family: 'Verdana', 'Tahoma', 'Arial';
     font-weight: bold;
     font-size: 38px;
@@ -131,7 +133,20 @@ main {
     min-height: 55px;
 }
 
+button.text-button {
+    font-size: 26px;
+}
+
+button.red-button {
+    background-color: #fd6684;
+    color: white;
+}
+
+#plus-button, #equal-button {
+    flex-grow: 1;
+}
+
 #equal-button {
     background-color: orange;
-    flex-grow: 3;
 }
+
