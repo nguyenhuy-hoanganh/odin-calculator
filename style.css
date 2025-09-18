@@ -65,8 +65,8 @@ main {
 }
 
 .calculator {
-    min-width: 360px;
-    min-height: 450px;
+    min-width: 450px;
+    min-height: 470px;
     background-color: #464646;
     margin-top: 100px;
     padding: 25px;
@@ -142,11 +142,12 @@ button.red-button {
     color: white;
 }
 
-#plus-button, #equal-button {
+button.plus-button,
+button.equal-button {
     flex-grow: 1;
 }
 
-#equal-button {
+button.equal-button {
     background-color: orange;
 }
 
