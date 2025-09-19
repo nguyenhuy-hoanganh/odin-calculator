@@ -78,22 +78,22 @@ main {
 
 .display {
     border-radius: 8px;
-    border-bottom: 9px solid #d7d7d7;
     background-color: #fefefe;
     text-align: right;
     padding-top: 10px;
     padding-right: 10px;
+    padding-left: 10px;
     height: 80px;
-    font-family: 'Technology';
-    font-size: 90px;
+    width: 430px;
+    font-family: 'Verdana', 'Tahoma', 'Arial';
+    font-size: 60px;
     margin-bottom: 30px;
-    user-select: none;
+    overflow-x: auto;
 }
 
 .buttons {
     display: flex;
     justify-content: space-between;
-    gap: 20px;
 }
 
 .normal-buttons {
