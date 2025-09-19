@@ -7,6 +7,7 @@ const multiplyButton = document.getElementById("multiply-button");
 const divideButton = document.getElementById("divide-button");
 const equalButton = document.getElementById("equal-button");
 const numberButtons = document.getElementsByClassName("number-button");
+const decimalPointButton = document.getElementById("decimal-point-button");
 const clearButton = document.getElementById("clear-button");
 
 // MAIN VARS
@@ -94,10 +95,12 @@ Array.from(numberButtons).forEach((button) => {
       enteringNewNumber = false;
     }
 
-    displayNumberString += button.textContent;
-    displayNumberString = pruneLeadingZeros(displayNumberString);
-    setCalculatorDisplay(displayNumberString);
-    secondNumber = Number(displayNumberString);
+    if (button != decimalPointButton || !displayNumberString.includes(".")) {
+      displayNumberString += button.textContent.trim();
+      displayNumberString = pruneLeadingZeros(displayNumberString);
+      setCalculatorDisplay(displayNumberString);
+      secondNumber = Number(displayNumberString);
+    }
 
     // Make sure the display scrolls all the way to the right if overflowing
     calculatorDisplay.scrollLeft =
