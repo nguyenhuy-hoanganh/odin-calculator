@@ -1,13 +1,13 @@
 // UI ELEMENTS
 const calculatorDisplay = document.querySelector(".display");
 const operatorButtons = document.getElementsByClassName("operator-button");
-const plusButton = document.querySelector(".plus-button");
-const minusButton = document.querySelector(".minus-button");
-const multiplyButton = document.querySelector(".multiply-button");
-const divideButton = document.querySelector(".divide-button");
-const equalButton = document.querySelector(".equal-button");
+const plusButton = document.getElementById("plus-button");
+const minusButton = document.getElementById("minus-button");
+const multiplyButton = document.getElementById("multiply-button");
+const divideButton = document.getElementById("divide-button");
+const equalButton = document.getElementById("equal-button");
 const numberButtons = document.getElementsByClassName("number-button");
-const clearButton = document.querySelector(".clear-button");
+const clearButton = document.getElementById("clear-button");
 
 // MAIN VARS
 let firstNumber;

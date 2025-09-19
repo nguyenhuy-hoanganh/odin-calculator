@@ -214,11 +214,11 @@ button.red-button {
   color: white;
 }
 
-button.plus-button,
-button.equal-button {
+#plus-button,
+#equal-button {
   flex-grow: 1;
 }
 
-button.equal-button {
+#equal-button {
   background-color: orange;
 }
