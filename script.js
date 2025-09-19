@@ -117,6 +117,10 @@ Array.from(operatorButtons).forEach((button) => {
       firstNumber = operate(currentOperator, firstNumber, secondNumber);
       setCalculatorDisplay(firstNumber);
 
+      if (firstNumber == "undefined") {
+        initializeCalculator();
+      }
+
       operatorClicked = true;
     }
 
