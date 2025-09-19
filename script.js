@@ -1,5 +1,5 @@
 // UI ELEMENTS
-const calculatorDisplay = document.querySelector(".display");
+const calculatorDisplay = document.querySelector(".calculator-display");
 const operatorButtons = document.getElementsByClassName("operator-button");
 const plusButton = document.getElementById("plus-button");
 const minusButton = document.getElementById("minus-button");
