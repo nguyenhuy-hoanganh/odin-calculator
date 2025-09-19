@@ -7,6 +7,7 @@ const multiplyButton = document.querySelector(".multiply-button");
 const divideButton = document.querySelector(".divide-button");
 const equalButton = document.querySelector(".equal-button");
 const numberButtons = document.getElementsByClassName("number-button");
+const clearButton = document.querySelector(".clear-button");
 
 // MAIN VARS
 let firstNumber;
@@ -61,6 +62,11 @@ function pruneLeadingZeros(str) {
 
 function setCalculatorDisplay(str) {
   calculatorDisplay.textContent = str;
+}
+
+function resetCalculator() {
+  initializeCalculator();
+  setCalculatorDisplay(displayNumberString);
 }
 
 function initializeCalculator() {
@@ -132,6 +138,11 @@ Array.from(operatorButtons).forEach((button) => {
         break;
     }
   });
+});
+
+// Clear button
+clearButton.addEventListener("click", () => {
+  resetCalculator();
 });
 
 // Start
