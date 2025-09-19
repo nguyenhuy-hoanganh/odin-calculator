@@ -1,8 +1,36 @@
+// UI ELEMENTS
+const calculatorDisplay = document.querySelector(".display");
+const operatorButtons = document.getElementsByClassName("operator-button");
+const plusButton = document.querySelector(".plus-button");
+const minusButton = document.querySelector(".minus-button");
+const multiplyButton = document.querySelector(".multiply-button");
+const divideButton = document.querySelector(".divide-button");
+const equalButton = document.querySelector(".equal-button");
+const numberButtons = document.getElementsByClassName("number-button");
+
+// MAIN VARS
+let firstNumber;
+let secondNumber;
+let displayNumberString;
+let currentOperator;
+let enteringNewNumber;
+let operatorClicked;
+
 // OPERATORS
-const add = (x, y) => x + y;
-const subtract = (x, y) => x - y;
-const multiply = (x, y) => x * y;
-const divide = (x, y) => x / y;
+function add(x, y) {
+  return x + y;
+}
+
+function subtract(x, y) {
+  return x - y;
+}
+function multiply(x, y) {
+  return x * y;
+}
+
+function divide(x, y) {
+  return x / y;
+}
 
 function operate(operator, num1, num2) {
   switch (operator) {
@@ -13,25 +41,13 @@ function operate(operator, num1, num2) {
     case multiply:
       return multiply(num1, num2);
     case divide:
-      return divide(num1, num2);
+      return num2 == 0 ? "undefined" : divide(num1, num2);
+    case "equal":
+      break;
     default:
       alert("No proper operator supplied.");
   }
 }
-
-// BUTTONS
-const plusButton = document.querySelector(".plus-button");
-const minusButton = document.querySelector(".minus-button");
-const multiplyButton = document.querySelector(".multiply-button");
-const divideButton = document.querySelector(".divide-button");
-const equalButton = document.querySelector(".equal-button");
-const numberButtons = document.getElementsByClassName("number-button");
-
-// DISPLAY
-let calculatorDisplay = document.querySelector(".display");
-let firstNumber = 0;
-let secondNumber = 0;
-let currentNumberString = "0";
 
 // HELPER FUNCTIONS
 function pruneLeadingZeros(str) {
@@ -43,19 +59,80 @@ function pruneLeadingZeros(str) {
   return prunedStr === "" ? "0" : prunedStr;
 }
 
-// BUTTON EVENTS
+function setCalculatorDisplay(str) {
+  calculatorDisplay.textContent = str;
+}
 
+function initializeCalculator() {
+  firstNumber = 0;
+  secondNumber = 0;
+  displayNumberString = "0";
+  currentOperator = add;
+  enteringNewNumber = false;
+  operatorClicked = false;
+}
+
+// BUTTON EVENTS
+// ===================
 // Number buttons
 Array.from(numberButtons).forEach((button) => {
   button.addEventListener("click", () => {
-    currentNumberString += button.textContent;
+    if (currentOperator == "equal" || displayNumberString == "undefined") {
+      initializeCalculator();
+    }
 
-    // Prune leading zeroes from the number string and display it
-    currentNumberString = pruneLeadingZeros(currentNumberString);
-    calculatorDisplay.textContent = currentNumberString;
+    operatorClicked = false;
+    if (enteringNewNumber) {
+      displayNumberString = "";
+      setCalculatorDisplay(displayNumberString);
+      enteringNewNumber = false;
+    }
+
+    displayNumberString += button.textContent;
+    displayNumberString = pruneLeadingZeros(displayNumberString);
+    setCalculatorDisplay(displayNumberString);
+    secondNumber = Number(displayNumberString);
 
     // Make sure the display scrolls all the way to the right if overflowing
     calculatorDisplay.scrollLeft =
       calculatorDisplay.scrollWidth - calculatorDisplay.clientWidth;
   });
 });
+
+// Operator buttons
+Array.from(operatorButtons).forEach((button) => {
+  button.addEventListener("click", () => {
+    if (!operatorClicked) {
+      enteringNewNumber = true;
+
+      displayNumberString = "";
+      setCalculatorDisplay(displayNumberString);
+
+      firstNumber = operate(currentOperator, firstNumber, secondNumber);
+      setCalculatorDisplay(firstNumber);
+
+      operatorClicked = true;
+    }
+
+    switch (button) {
+      case plusButton:
+        currentOperator = add;
+        break;
+      case minusButton:
+        currentOperator = subtract;
+        break;
+      case multiplyButton:
+        currentOperator = multiply;
+        break;
+      case divideButton:
+        currentOperator = divide;
+        break;
+      case equalButton:
+        currentOperator = "equal";
+        break;
+    }
+  });
+});
+
+// Start
+initializeCalculator();
