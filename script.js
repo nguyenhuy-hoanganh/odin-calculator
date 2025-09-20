@@ -54,12 +54,18 @@ function operate(operator, num1, num2) {
 
 // HELPER FUNCTIONS
 function pruneLeadingZeros(str) {
-  /**
-       Return a string pruned of all leading '0's.
-       If the string already contains all '0s', return it.
-    */
-  const prunedStr = str.replace(/^0+/, "");
-  return prunedStr === "" ? "0" : prunedStr;
+  // If the string is all zeros (e.g. "0000")
+  if (/^0+$/.test(str)) {
+    return "0";
+  }
+
+  // If it starts with one or more zeros followed by a dot (e.g. "000.123")
+  if (/^0+\./.test(str)) {
+    return str.replace(/^0+/, "0"); // leave a single '0' before the dot
+  }
+
+  // Otherwise, remove all leading zeros
+  return str.replace(/^0+/, "");
 }
 
 function setCalculatorDisplay(str) {
