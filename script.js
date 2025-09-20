@@ -9,6 +9,7 @@ const equalButton = document.getElementById("equal-button");
 const numberButtons = document.getElementsByClassName("number-button");
 const decimalPointButton = document.getElementById("decimal-point-button");
 const clearButton = document.getElementById("clear-button");
+const deleteButton = document.getElementById("delete-button");
 
 // MAIN VARS
 const maxDecimalPlaces = 5;
@@ -97,6 +98,25 @@ function countDecimalPlaces(number) {
   return numString.length - decimalIndex - 1;
 }
 
+function deleteLastDigit() {
+  // This is extremely messy....
+  if (displayNumberString.length === 1) {
+    secondNumber = 0;
+    displayNumberString = secondNumber;
+    setCalculatorDisplay(displayNumberString);
+  } else {
+    displayNumberString = displayNumberString.toString().slice(0, -1);
+    secondNumber = Number(displayNumberString);
+    if (operatorClicked) {
+      operatorClicked = false;
+      enteringNewNumber = false;
+      firstNumber = 0;
+      currentOperator = add;
+    }
+    setCalculatorDisplay(secondNumber);
+  }
+}
+
 // BUTTON EVENTS
 // ===================
 // Number buttons
@@ -132,8 +152,7 @@ Array.from(operatorButtons).forEach((button) => {
     if (!operatorClicked) {
       // Any number button entered after this this will be the beginning of a new number
       enteringNewNumber = true;
-      displayNumberString = "";
-      setCalculatorDisplay(displayNumberString);
+      setCalculatorDisplay("");
 
       firstNumber = operate(currentOperator, firstNumber, secondNumber);
 
@@ -173,6 +192,11 @@ Array.from(operatorButtons).forEach((button) => {
 // Clear button
 clearButton.addEventListener("click", () => {
   resetCalculator();
+});
+
+// Delete button
+deleteButton.addEventListener("click", () => {
+  deleteLastDigit();
 });
 
 // Start
