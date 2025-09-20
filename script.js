@@ -11,6 +11,7 @@ const decimalPointButton = document.getElementById("decimal-point-button");
 const clearButton = document.getElementById("clear-button");
 
 // MAIN VARS
+const maxDecimalPlaces = 5;
 let firstNumber;
 let secondNumber;
 let displayNumberString;
@@ -43,7 +44,7 @@ function operate(operator, num1, num2) {
     case multiply:
       return multiply(num1, num2);
     case divide:
-      return num2 == 0 ? "undefined" : divide(num1, num2);
+      return num2 === 0 ? "undefined" : divide(num1, num2);
     case "equal":
       break;
     default:
@@ -79,6 +80,17 @@ function initializeCalculator() {
   operatorClicked = false;
 }
 
+function countDecimalPlaces(number) {
+  let numString = number.toString();
+  let decimalIndex = numString.indexOf(".");
+
+  if (decimalIndex === -1) {
+    return 0;
+  }
+
+  return numString.length - decimalIndex - 1;
+}
+
 // BUTTON EVENTS
 // ===================
 // Number buttons
@@ -112,16 +124,21 @@ Array.from(numberButtons).forEach((button) => {
 Array.from(operatorButtons).forEach((button) => {
   button.addEventListener("click", () => {
     if (!operatorClicked) {
+      // Any number button entered after this this will be the beginning of a new number
       enteringNewNumber = true;
-
       displayNumberString = "";
       setCalculatorDisplay(displayNumberString);
 
       firstNumber = operate(currentOperator, firstNumber, secondNumber);
-      setCalculatorDisplay(firstNumber);
 
-      if (firstNumber == "undefined") {
+      if (firstNumber === "undefined") {
+        setCalculatorDisplay(firstNumber);
         initializeCalculator();
+      } else if (countDecimalPlaces(firstNumber) > maxDecimalPlaces) {
+        // Round answers with long decimals
+        setCalculatorDisplay(firstNumber.toFixed(maxDecimalPlaces));
+      } else {
+        setCalculatorDisplay(firstNumber);
       }
 
       operatorClicked = true;
